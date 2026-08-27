@@ -17,5 +17,22 @@ services:
       timeout: 5s
       retries: 10
 
+  app:
+    build: .
+    container_name: franquicias-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Dentro de la red de Compose el host es "postgres", no "localhost".
+      # Aquí se paga el diseño de application.yml con ${VARIABLE:default}.
+      R2DBC_URL: r2dbc:postgresql://postgres:5432/franquicias
+      JDBC_URL: jdbc:postgresql://postgres:5432/franquicias
+      DB_USERNAME: franquicias
+      DB_PASSWORD: franquicias
+    ports:
+      - "8080:8080"
+
 volumes:
   franquicias-pgdata:
