@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: franquicias-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: franquicias
+      POSTGRES_USER: franquicias
+      POSTGRES_PASSWORD: franquicias
+    ports:
+      - "5432:5432"
+    volumes:
+      - franquicias-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U franquicias -d franquicias"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  franquicias-pgdata:

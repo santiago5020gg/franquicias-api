@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: franquicias-api
+
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/franquicias}
+    username: ${DB_USERNAME:franquicias}
+    password: ${DB_PASSWORD:franquicias}
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+
+  flyway:
+    enabled: true
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/franquicias}
+    user: ${DB_USERNAME:franquicias}
+    password: ${DB_PASSWORD:franquicias}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.accenture.franquicias: DEBUG
