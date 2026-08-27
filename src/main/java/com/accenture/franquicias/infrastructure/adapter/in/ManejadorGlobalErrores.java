@@ -17,11 +17,31 @@ import com.accenture.franquicias.core.exception.RecursoDuplicadoException;
 import com.accenture.franquicias.core.exception.RecursoNoEncontradoException;
 import com.accenture.franquicias.core.exception.ReglaNegocioException;
 
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.server.ServerWebInputException;
+
 /** Traduce excepciones a respuestas HTTP con un formato uniforme. */
 @RestControllerAdvice
 public class ManejadorGlobalErrores {
 
     private static final Logger log = LoggerFactory.getLogger(ManejadorGlobalErrores.class);
+
+        /** Cuerpo JSON mal formado o parámetros ilegibles. */
+    @ExceptionHandler(ServerWebInputException.class)
+    public ResponseEntity<ErrorResponse> manejarEntradaInvalida(
+            ServerWebInputException ex, ServerWebExchange exchange) {
+        return construir(HttpStatus.BAD_REQUEST,
+                "El cuerpo de la petición no es un JSON válido o le faltan campos.", exchange);
+    }
+
+    /** Cualquier otra excepción de Spring que ya trae un estado HTTP propio. */
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> manejarEstadoHttp(
+            ResponseStatusException ex, ServerWebExchange exchange) {
+        HttpStatus estado = HttpStatus.valueOf(ex.getStatusCode().value());
+        String mensaje = ex.getReason() != null ? ex.getReason() : estado.getReasonPhrase();
+        return construir(estado, mensaje, exchange);
+    }
 
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ResponseEntity<ErrorResponse> manejarNoEncontrado(
