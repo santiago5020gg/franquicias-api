@@ -1,0 +1,590 @@
+{
+  "info": {
+    "name": "Franquicias API",
+    "description": "Coleccion de prueba para la API de gestion de franquicias.\n\nLas peticiones estan ordenadas como un flujo completo: ejecutalas de arriba hacia abajo con Run Collection y los identificadores se van guardando solos en las variables de la coleccion.\n\nVariable base: baseUrl = http://localhost:8080/api/v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a1b2c3d4-e5f6-4789-abcd-1234567890ab"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "franquiciaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sucursalNorteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sucursalSurId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/actuator/health",
+        "description": "Verifica que la aplicacion y la conexion R2DBC esten arriba. Debe responder status UP."
+      },
+      "response": []
+    },
+    {
+      "name": "01 - Crear franquicia (criterio #2)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const cuerpo = pm.response.json();",
+              "pm.collectionVariables.set('franquiciaId', cuerpo.id);",
+              "console.log('franquiciaId =', cuerpo.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Franquicia Andina\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias",
+        "description": "Criterio de aceptacion #2. Guarda el id devuelto en la variable franquiciaId."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Agregar Sucursal Norte (criterio #3)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const cuerpo = pm.response.json();",
+              "pm.collectionVariables.set('sucursalNorteId', cuerpo.id);",
+              "console.log('sucursalNorteId =', cuerpo.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Sucursal Norte\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias/{{franquiciaId}}/sucursales",
+        "description": "Criterio de aceptacion #3."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Agregar Sucursal Sur (criterio #3)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const cuerpo = pm.response.json();",
+              "pm.collectionVariables.set('sucursalSurId', cuerpo.id);",
+              "console.log('sucursalSurId =', cuerpo.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Sucursal Sur\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias/{{franquiciaId}}/sucursales"
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Agregar Cafe a Sucursal Norte (criterio #4)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const cuerpo = pm.response.json();",
+              "pm.collectionVariables.set('productoId', cuerpo.id);",
+              "console.log('productoId =', cuerpo.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Café\",\n  \"stock\": 120\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalNorteId}}/productos",
+        "description": "Criterio de aceptacion #4."
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Agregar Azucar a Sucursal Norte (criterio #4)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Azúcar\",\n  \"stock\": 340\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalNorteId}}/productos",
+        "description": "Este sera el producto con mayor stock de la Sucursal Norte."
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Agregar Cafe a Sucursal Sur (criterio #4)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Café\",\n  \"stock\": 90\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalSurId}}/productos",
+        "description": "Mismo nombre que en la Sucursal Norte: es valido, la unicidad es por sucursal."
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Agregar Panela a Sucursal Sur (criterio #4)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Panela\",\n  \"stock\": 55\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalSurId}}/productos"
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Producto con mayor stock por sucursal (criterio #7)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Devuelve una fila por sucursal', function () {",
+              "    const cuerpo = pm.response.json();",
+              "    pm.expect(cuerpo).to.be.an('array').with.lengthOf(2);",
+              "});",
+              "",
+              "pm.test('Cada fila indica a que sucursal pertenece', function () {",
+              "    const cuerpo = pm.response.json();",
+              "    cuerpo.forEach(function (fila) {",
+              "        pm.expect(fila).to.have.property('sucursalNombre');",
+              "        pm.expect(fila).to.have.property('productoNombre');",
+              "        pm.expect(fila).to.have.property('stock');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/franquicias/{{franquiciaId}}/productos-mayor-stock",
+        "description": "Criterio de aceptacion #7. Debe devolver dos filas: Azucar (340) en Sucursal Norte y Cafe (90) en Sucursal Sur."
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Modificar stock de un producto (criterio #6)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('El stock quedo en 500', function () {",
+              "    pm.expect(pm.response.json().stock).to.eql(500);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stock\": 500\n}"
+        },
+        "url": "{{baseUrl}}/productos/{{productoId}}/stock",
+        "description": "Criterio de aceptacion #6."
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Renombrar franquicia (punto extra)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Franquicia Andina S.A.\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias/{{franquiciaId}}/nombre"
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Renombrar sucursal (punto extra)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Sucursal Norte Renovada\"\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalNorteId}}/nombre"
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Renombrar producto (punto extra)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Café Premium\"\n}"
+        },
+        "url": "{{baseUrl}}/productos/{{productoId}}/nombre"
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Eliminar producto (criterio #5)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 204 No Content', function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/productos/{{productoId}}",
+        "description": "Criterio de aceptacion #5. No devuelve cuerpo."
+      },
+      "response": []
+    },
+    {
+      "name": "E1 - Error 404: franquicia inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/franquicias/999999/productos-mayor-stock"
+      },
+      "response": []
+    },
+    {
+      "name": "E2 - Error 409: franquicia duplicada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 409 Conflict', function () {",
+              "    pm.response.to.have.status(409);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Franquicia Andina S.A.\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias",
+        "description": "Intenta crear una franquicia con un nombre ya existente."
+      },
+      "response": []
+    },
+    {
+      "name": "E3 - Error 400: stock negativo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Producto Invalido\",\n  \"stock\": -5\n}"
+        },
+        "url": "{{baseUrl}}/sucursales/{{sucursalNorteId}}/productos"
+      },
+      "response": []
+    },
+    {
+      "name": "E4 - Error 400: nombre vacio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/franquicias"
+      },
+      "response": []
+    }
+  ]
+}
